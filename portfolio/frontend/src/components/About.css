@@ -1,0 +1,94 @@
+.about { background: var(--bg); }
+
+.about__layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: start;
+}
+
+/* Left col */
+.about__text p {
+  color: var(--text-muted); margin-bottom: 16px;
+  font-size: .95rem; line-height: 1.8;
+}
+.about__text strong { color: var(--text); font-weight: 500; }
+.about__text em { color: var(--accent); font-style: normal; }
+
+.about__meta {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 32px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.about__meta-item { display: flex; flex-direction: column; gap: 3px; }
+.about__meta-label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint);
+}
+.about__meta-value { font-size: 13px; color: var(--text-muted); }
+.about__meta-value a { transition: color .2s; }
+.about__meta-value a:hover { color: var(--accent); }
+
+.about__badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500; color: var(--success);
+  background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.18);
+  padding: 5px 12px; border-radius: 99px; margin-top: 20px;
+}
+.about__badge-dot {
+  width: 6px; height: 6px; background: var(--success);
+  border-radius: 50%; animation: heroPulse 2s ease-in-out infinite;
+}
+@keyframes heroPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+/* Right col — stats + education */
+.about__stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; margin-bottom: 24px;
+}
+.about__stat {
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 22px 20px;
+}
+.about__stat:first-child { border-radius: 14px 0 0 0; }
+.about__stat:nth-child(2) { border-radius: 0 14px 0 0; }
+.about__stat:nth-child(3) { border-radius: 0 0 0 14px; }
+.about__stat:last-child { border-radius: 0 0 14px 0; }
+.about__stat-val {
+  font-family: var(--font-display); font-size: 1.9rem;
+  font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px;
+}
+.about__stat-lbl {
+  font-size: 11.5px; color: var(--text-faint); letter-spacing: .02em;
+}
+
+.about__edu {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px 24px;
+}
+.about__edu-heading {
+  font-family: var(--font-display); font-size: .88rem; font-weight: 700;
+  color: var(--text); margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.about__edu-item {
+  display: flex; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.about__edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+.about__edu-year {
+  font-family: var(--font-mono); font-size: 10px; color: var(--accent);
+  letter-spacing: .06em; white-space: nowrap; padding-top: 2px; min-width: 68px;
+}
+.about__edu-degree {
+  font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px;
+}
+.about__edu-school { font-size: 12px; color: var(--text-muted); }
+.about__edu-gpa {
+  font-family: var(--font-mono); font-size: 11px; color: var(--success); margin-top: 2px;
+}
+
+@media (max-width: 880px) {
+  .about__layout { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 480px) {
+  .about__meta { grid-template-columns: 1fr; }
+}
